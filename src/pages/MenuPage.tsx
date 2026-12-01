@@ -1,13 +1,15 @@
 import {
   Flame,
   Gamepad2,
+  Globe,
   Layers,
   Play,
   RotateCcw,
   Snowflake,
-  Sparkles,
   Users,
 } from 'lucide-react';
+import yasLogo from '../assets/yas-roulette-logo.jpg';
+import { SUPPORTED_LOCALES } from '../i18n';
 import { useI18n } from '../i18n/useI18n';
 import type { AppScreen } from '../models/game';
 import { useCardStore } from '../store/useCardStore';
@@ -26,6 +28,7 @@ export function MenuPage({ onNavigate }: MenuPageProps) {
   const cards = useCardStore((s) => s.cards);
   const includeSpicy = useSettingsStore((s) => s.includeSpicy);
   const setIncludeSpicy = useSettingsStore((s) => s.setIncludeSpicy);
+  const setLocale = useSettingsStore((s) => s.setLocale);
   const session = useGameStore((s) => s.session);
   const resetMatch = useGameStore((s) => s.resetMatch);
 
@@ -47,18 +50,23 @@ export function MenuPage({ onNavigate }: MenuPageProps) {
         <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-pink-500/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 space-y-3 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase bg-pink-500/20 text-pink-300 border border-pink-500/40">
-            <Sparkles className="w-3.5 h-3.5" />
-            {t.menu.heroBadge}
-          </span>
+        <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6">
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border border-pink-500/45 shadow-[0_0_26px_rgba(255,42,133,0.4)] shrink-0 bg-[#090612]">
+            <img
+              src={yasLogo}
+              alt={t.app.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
 
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-pink-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
-            {t.app.title}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            {t.menu.heroDescription}
-          </p>
+          <div className="space-y-2.5 text-center sm:text-left">
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-pink-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
+              {t.app.title}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+              {t.menu.heroDescription}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -213,6 +221,36 @@ export function MenuPage({ onNavigate }: MenuPageProps) {
           </h3>
           <p className="text-sm text-slate-400">{t.cards.subtitle}</p>
         </button>
+      </section>
+
+      {/* Language Configuration Card */}
+      <section className="rounded-3xl glass-panel border border-white/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center text-purple-300 shrink-0">
+            <Globe className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-lg font-extrabold text-white">{t.app.languageLabel}</h2>
+            <p className="text-xs sm:text-sm text-slate-400">{t.app.subtitle}</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:flex items-center gap-2">
+          {SUPPORTED_LOCALES.map((loc) => (
+            <button
+              key={loc}
+              type="button"
+              onClick={() => setLocale(loc)}
+              className={`py-2.5 px-5 rounded-xl text-sm font-bold transition-all cursor-pointer border ${
+                locale === loc
+                  ? 'bg-cyan-400/20 border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,240,255,0.28)]'
+                  : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+              }`}
+            >
+              {t.app.languages[loc]}
+            </button>
+          ))}
+        </div>
       </section>
     </div>
   );

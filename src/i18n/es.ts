@@ -20,9 +20,8 @@ export const esMessages: TranslationDictionary = {
     backToMenu: 'Volver al menú',
   },
   menu: {
-    heroBadge: 'EDICIÓN FIESTA NEÓN',
     heroDescription:
-      'Turnos al azar por ronda para que nadie se quede sin jugar, tarjetas personalizadas y modo picante opcional.',
+      'Gira la ruleta, suelta tus mejores confesiones, cumple retos (o tómate el trago) y sube la temperatura de la noche. ¡Nadie se salva en la ronda! 🪩🔥',
     startGame: '¡Empezar a jugar!',
     resumeGame: 'Continuar partida',
     newMatch: 'Nueva partida',

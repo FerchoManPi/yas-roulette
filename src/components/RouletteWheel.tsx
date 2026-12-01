@@ -152,11 +152,14 @@ export function RouletteWheel({
                     y={labelPos.y}
                     fill="#ffffff"
                     fontSize={players.length > 7 ? '10' : '12'}
-                    fontWeight="800"
+                    fontWeight="700"
                     textAnchor="middle"
                     dominantBaseline="central"
                     opacity={isDoneThisRound ? 0.45 : 1}
-                    style={{ textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      textShadow: '0 1px 4px rgba(0,0,0,0.85)',
+                    }}
                     transform={`rotate(${midAngle}, ${labelPos.x}, ${labelPos.y})`}
                   >
                     {truncateName(player.name, players.length > 6 ? 8 : 11)}
@@ -179,7 +182,7 @@ export function RouletteWheel({
               type="button"
               disabled={!canSpin || isSpinning}
               onClick={onSpin}
-              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center font-black text-xs sm:text-sm tracking-wider uppercase transition-all cursor-pointer border-2 ${
+              className={`font-display absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center font-bold text-xs sm:text-sm tracking-wider uppercase transition-all cursor-pointer border-2 ${
                 isSpinning
                   ? 'bg-purple-900/90 border-cyan-400 text-cyan-200 scale-95'
                   : canSpin
@@ -199,7 +202,7 @@ export function RouletteWheel({
         type="button"
         disabled={!canSpin || isSpinning}
         onClick={onSpin}
-        className={`mt-6 w-full max-w-xs py-4 px-6 rounded-2xl font-black text-base tracking-wide uppercase transition-all cursor-pointer flex items-center justify-center gap-2 ${
+        className={`font-display mt-6 w-full max-w-xs py-4 px-6 rounded-2xl font-bold text-base sm:text-lg tracking-wide uppercase transition-all cursor-pointer flex items-center justify-center gap-2 ${
           isSpinning
             ? 'bg-purple-900/60 border border-cyan-400/40 text-cyan-300 cursor-wait'
             : canSpin

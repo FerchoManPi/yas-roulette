@@ -18,7 +18,6 @@ export interface TranslationDictionary {
     backToMenu: string;
   };
   menu: {
-    heroBadge: string;
     heroDescription: string;
     startGame: string;
     resumeGame: string;

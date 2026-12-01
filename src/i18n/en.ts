@@ -20,9 +20,8 @@ export const enMessages: TranslationDictionary = {
     backToMenu: 'Back to menu',
   },
   menu: {
-    heroBadge: 'NEON PARTY EDITION',
     heroDescription:
-      'Fair random turns per round so everyone plays, custom dare cards, and an optional spicy mode.',
+      'Spin the wheel, spill the tea, slay the dare—or take the sip. Everyone plays every round, and nobody leaves without a little drama. 🪩🔥',
     startGame: 'Start playing!',
     resumeGame: 'Resume match',
     newMatch: 'New match',

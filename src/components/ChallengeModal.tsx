@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Flame, GlassWater, Snowflake, Sparkles } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 import { formatCardText, type GameCard } from '../models/card';
@@ -26,7 +27,11 @@ export function ChallengeModal({
   const renderedText = formatCardText(card.text, player.name);
 
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     return () => {
+      document.body.style.overflow = previousOverflow;
       if (closeTimerRef.current !== null) {
         window.clearTimeout(closeTimerRef.current);
       }
@@ -41,14 +46,14 @@ export function ChallengeModal({
     }, 180);
   };
 
-  return (
+  return createPortal(
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] bg-black/75 backdrop-blur-md ${
+      className={`fixed inset-0 z-50 h-[100dvh] w-screen flex items-center justify-center p-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] bg-black/75 backdrop-blur-md ${
         isClosing ? 'animate-backdrop-out' : 'animate-backdrop-in'
       }`}
     >
       <div
-        className={`w-full max-w-lg rounded-3xl p-6 sm:p-8 glass-panel border-2 relative overflow-hidden ${
+        className={`w-full max-w-lg max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto rounded-3xl p-6 sm:p-8 glass-panel border-2 relative ${
           isClosing ? 'animate-modal-out' : 'animate-modal-in'
         } ${
           isSpicy
@@ -57,11 +62,13 @@ export function ChallengeModal({
         }`}
       >
         {/* Top Accent Glow */}
-        <div
-          className={`absolute -top-24 -right-24 w-48 h-48 rounded-full blur-3xl pointer-events-none ${
-            isSpicy ? 'bg-pink-500/30' : 'bg-cyan-400/25'
-          }`}
-        />
+        <div className="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+          <div
+            className={`absolute -top-24 -right-24 w-48 h-48 rounded-full blur-3xl ${
+              isSpicy ? 'bg-pink-500/30' : 'bg-cyan-400/25'
+            }`}
+          />
+        </div>
 
         {/* Player Header */}
         <div className="flex items-center justify-between gap-3 mb-6 relative">
@@ -97,8 +104,8 @@ export function ChallengeModal({
         </div>
 
         {/* Card Text */}
-        <div className="bg-black/35 border border-white/10 rounded-2xl p-6 mb-7 relative">
-          <p className="text-xl sm:text-2xl font-bold leading-snug text-white text-center">
+        <div className="bg-black/35 border border-white/10 rounded-2xl p-6 sm:p-7 mb-7 relative">
+          <p className="text-xl sm:text-2xl font-medium leading-relaxed tracking-[0.01em] text-white text-center">
             {renderedText}
           </p>
         </div>
@@ -109,7 +116,7 @@ export function ChallengeModal({
             type="button"
             disabled={isClosing}
             onClick={() => handleAction(onComplete)}
-            className="py-4 px-5 rounded-2xl font-extrabold text-base bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.45)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="font-display py-4 px-5 rounded-2xl font-bold text-base bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.45)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-5 h-5" />
             <span>{t.game.completeButton}</span>
@@ -119,13 +126,14 @@ export function ChallengeModal({
             type="button"
             disabled={isClosing}
             onClick={() => handleAction(onDrink)}
-            className="py-4 px-5 rounded-2xl font-extrabold text-base bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-[0_0_20px_rgba(255,42,133,0.45)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="font-display py-4 px-5 rounded-2xl font-bold text-base bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-[0_0_20px_rgba(255,42,133,0.45)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <GlassWater className="w-5 h-5" />
             <span>{t.game.drinkButton}</span>
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

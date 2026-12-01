@@ -1,15 +1,13 @@
 import type { ReactNode } from 'react';
 import {
-  Flame,
   Gamepad2,
-  Globe,
   Home,
   Layers,
   Users,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { SUPPORTED_LOCALES } from '../i18n';
+import yasLogo from '../assets/yas-roulette-logo.jpg';
 import { useI18n } from '../i18n/useI18n';
 import type { AppScreen } from '../models/game';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -21,9 +19,8 @@ interface LayoutProps {
 }
 
 export function Layout({ currentScreen, onNavigate, children }: LayoutProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const soundEnabled = useSettingsStore((s) => s.soundEnabled);
-  const setLocale = useSettingsStore((s) => s.setLocale);
   const toggleSound = useSettingsStore((s) => s.toggleSound);
 
   const navItems: { id: AppScreen; label: string; icon: typeof Home }[] = [
@@ -43,11 +40,15 @@ export function Layout({ currentScreen, onNavigate, children }: LayoutProps) {
             onClick={() => onNavigate('menu')}
             className="flex items-center gap-2.5 text-left group cursor-pointer"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center shadow-[0_0_16px_rgba(255,42,133,0.55)] group-hover:scale-105 transition-transform">
-              <Flame className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl overflow-hidden border border-pink-500/45 shadow-[0_0_16px_rgba(255,42,133,0.45)] group-hover:scale-105 transition-transform bg-[#090612]">
+              <img
+                src={yasLogo}
+                alt={t.app.title}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
-              <span className="font-extrabold tracking-tight text-lg bg-gradient-to-r from-pink-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
+              <span className="font-display font-bold tracking-wide text-xl bg-gradient-to-r from-pink-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
                 {t.app.title}
               </span>
             </div>
@@ -76,26 +77,8 @@ export function Layout({ currentScreen, onNavigate, children }: LayoutProps) {
             })}
           </nav>
 
-          {/* Quick Controls: Language & Sound */}
+          {/* Quick Controls: Sound */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center bg-white/5 border border-white/10 rounded-xl p-0.5">
-              <Globe className="w-3.5 h-3.5 text-cyan-300 ml-2 mr-1 hidden sm:block" />
-              {SUPPORTED_LOCALES.map((loc) => (
-                <button
-                  key={loc}
-                  type="button"
-                  onClick={() => setLocale(loc)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
-                    locale === loc
-                      ? 'bg-cyan-400/20 text-cyan-300 border border-cyan-400/50 shadow-[0_0_10px_rgba(0,240,255,0.25)]'
-                      : 'text-slate-400 hover:text-white border border-transparent'
-                  }`}
-                >
-                  {loc}
-                </button>
-              ))}
-            </div>
-
             <button
               type="button"
               onClick={toggleSound}
