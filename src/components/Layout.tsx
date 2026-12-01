@@ -34,9 +34,9 @@ export function Layout({ currentScreen, onNavigate, children }: LayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col pb-20 md:pb-6">
+    <div className="min-h-screen flex flex-col pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 glass-panel border-b border-white/10">
+      <header className="sticky top-0 z-30 glass-panel border-b border-white/10 pt-[env(safe-area-inset-top)]">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -123,7 +123,7 @@ export function Layout({ currentScreen, onNavigate, children }: LayoutProps) {
       </main>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-white/10 px-2 py-2">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-white/10 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
         <div className="grid grid-cols-4 gap-1 max-w-md mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;

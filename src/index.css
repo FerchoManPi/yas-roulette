@@ -9,6 +9,12 @@
   body,
   #root {
     min-height: 100%;
+    overscroll-behavior-y: contain;
+  }
+
+  button {
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   body {

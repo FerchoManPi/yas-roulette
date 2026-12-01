@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Layout } from './components/Layout';
 import type { AppScreen } from './models/game';
 import { CardsPage } from './pages/CardsPage';
@@ -9,9 +9,15 @@ import { useCardStore } from './store/useCardStore';
 import { useGameStore } from './store/useGameStore';
 import { usePlayerStore } from './store/usePlayerStore';
 import { useSettingsStore } from './store/useSettingsStore';
+import {
+  exitOrMinimizeApp,
+  initNativeShell,
+  registerAndroidBackButton,
+} from './utils/nativeBridge';
 
 export function App() {
   const [screen, setScreen] = useState<AppScreen>('menu');
+  const screenRef = useRef<AppScreen>(screen);
 
   const loadSettings = useSettingsStore((s) => s.loadSettings);
   const loadPlayers = usePlayerStore((s) => s.loadPlayers);
@@ -25,6 +31,10 @@ export function App() {
   const locale = useSettingsStore((s) => s.locale);
 
   useEffect(() => {
+    screenRef.current = screen;
+  }, [screen]);
+
+  useEffect(() => {
     void Promise.all([loadSettings(), loadPlayers(), loadCards(), loadSession()]);
   }, [loadSettings, loadPlayers, loadCards, loadSession]);
 
@@ -33,6 +43,24 @@ export function App() {
   }, [locale]);
 
   const isReady = settingsLoaded && playersLoaded && cardsLoaded && sessionLoaded;
+
+  useEffect(() => {
+    if (!isReady) return;
+    void initNativeShell();
+  }, [isReady]);
+
+  useEffect(() => {
+    return registerAndroidBackButton(() => {
+      if (useGameStore.getState().isSpinning) {
+        return;
+      }
+      if (screenRef.current !== 'menu') {
+        setScreen('menu');
+        return;
+      }
+      void exitOrMinimizeApp();
+    });
+  }, []);
 
   if (!isReady) {
     return (

@@ -43,7 +43,7 @@ export function ChallengeModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] bg-black/75 backdrop-blur-md ${
         isClosing ? 'animate-backdrop-out' : 'animate-backdrop-in'
       }`}
     >

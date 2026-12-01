@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="neonRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a85" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#00f0ff" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="#090612" />
+  <circle cx="512" cy="512" r="356" fill="#0d081c" stroke="url(#neonRing)" stroke-width="26" />
+  <path d="M512,512 L512,188 A324,324 0 0,1 792.6,350 Z" fill="#ff2a85" />
+  <path d="M512,512 L792.6,350 A324,324 0 0,1 792.6,674 Z" fill="#00f0ff" />
+  <path d="M512,512 L792.6,674 A324,324 0 0,1 512,836 Z" fill="#a855f7" />
+  <path d="M512,512 L512,836 A324,324 0 0,1 231.4,674 Z" fill="#ff9e00" />
+  <path d="M512,512 L231.4,674 A324,324 0 0,1 231.4,350 Z" fill="#39ff14" />
+  <path d="M512,512 L231.4,350 A324,324 0 0,1 512,188 Z" fill="#3b82f6" />
+  <circle cx="512" cy="512" r="105" fill="#090612" stroke="#ffffff" stroke-width="12" />
+  <circle cx="512" cy="512" r="80" fill="url(#neonRing)" />
+  <path d="M512 456 L526 498 L568 512 L526 526 L512 568 L498 526 L456 512 L498 498 Z" fill="#ffffff" />
+</svg>

@@ -1,3 +1,6 @@
+import { Capacitor } from '@capacitor/core';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+
 let audioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
@@ -70,6 +73,16 @@ export function playRevealSound(enabled: boolean, isSpicy: boolean): void {
 }
 
 export function triggerHaptic(pattern: number | number[] = 25): void {
+  if (Capacitor.isNativePlatform()) {
+    if (Array.isArray(pattern)) {
+      void Haptics.notification({ type: NotificationType.Success }).catch(() => {});
+      return;
+    }
+    const style = pattern <= 20 ? ImpactStyle.Light : ImpactStyle.Medium;
+    void Haptics.impact({ style }).catch(() => {});
+    return;
+  }
+
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
       navigator.vibrate(pattern);
