@@ -1,0 +1,104 @@
+export interface TranslationDictionary {
+  app: {
+    title: string;
+    subtitle: string;
+    languageLabel: string;
+    languages: {
+      es: string;
+      en: string;
+    };
+    soundOn: string;
+    soundOff: string;
+  };
+  nav: {
+    menu: string;
+    players: string;
+    play: string;
+    cards: string;
+    backToMenu: string;
+  };
+  menu: {
+    heroBadge: string;
+    heroDescription: string;
+    startGame: string;
+    resumeGame: string;
+    newMatch: string;
+    managePlayers: string;
+    manageCards: string;
+    playersSummary: string;
+    cardsSummary: string;
+    needMinPlayers: string;
+    needActiveCards: string;
+    spicyToggleTitle: string;
+    spicyToggleOnDesc: string;
+    spicyToggleOffDesc: string;
+    softOnlyBadge: string;
+    mixedModeBadge: string;
+  };
+  players: {
+    title: string;
+    subtitle: string;
+    namePlaceholder: string;
+    addButton: string;
+    emptyState: string;
+    minPlayersHint: string;
+    randomAvatarHint: string;
+    removePlayer: string;
+    duplicateError: string;
+    emptyNameError: string;
+    totalCount: string;
+    drinksLabel: string;
+  };
+  cards: {
+    title: string;
+    subtitle: string;
+    createTitle: string;
+    textPlaceholder: string;
+    insertPlayerBtn: string;
+    insertPlayerHint: string;
+    categoryLabel: string;
+    categorySoft: string;
+    categorySpicy: string;
+    addCardButton: string;
+    emptyTextError: string;
+    filterAll: string;
+    filterSoft: string;
+    filterSpicy: string;
+    customBadge: string;
+    defaultBadge: string;
+    resetDefaults: string;
+    resetConfirm: string;
+    emptyList: string;
+    activeCount: string;
+    deleteCard: string;
+    toggleCard: string;
+  };
+  game: {
+    roundLabel: string;
+    roundProgress: string;
+    remainingCardsGlobal: string;
+    spinButton: string;
+    spinningButton: string;
+    turnOf: string;
+    readyToSpin: string;
+    alreadyPlayedRound: string;
+    pendingRound: string;
+    noCardsForMode: string;
+    goConfigureCards: string;
+    needMorePlayers: string;
+    goConfigurePlayers: string;
+    completeButton: string;
+    drinkButton: string;
+    roundRestartedNotice: string;
+    resetMatch: string;
+    finishedTitle: string;
+    finishedSubtitle: string;
+    totalTurnsStat: string;
+    roundsPlayedStat: string;
+    scoreboardTitle: string;
+    playAgain: string;
+    backHome: string;
+    spicyModeOn: string;
+    spicyModeOff: string;
+  };
+}
