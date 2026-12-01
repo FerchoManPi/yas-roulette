@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yas! Roulette</string>
+    <string name="title_activity_main">Yas! Roulette</string>
+    <string name="package_name">com.ferchomanpi.yasroulette</string>
+    <string name="custom_url_scheme">com.ferchomanpi.yasroulette</string>
+</resources>
